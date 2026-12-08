@@ -69,15 +69,15 @@ jobs:
           cp "$RUNNER_TEMP/config_types.h" \
             "$ANDROID_DEPS/libogg/include/ogg/config_types.h"
 
-          curl -fL --retry 3 \
-            https://downloads.xiph.org/releases/theora/libtheora-1.2.0.tar.gz \
-            -o "$RUNNER_TEMP/libtheora.tar.gz"
+                    curl -fL --retry 3 \
+            https://downloads.xiph.org/releases/theora/libtheora-1.1.1.zip \
+            -o "$RUNNER_TEMP/libtheora.zip"
 
-          tar -xzf "$RUNNER_TEMP/libtheora.tar.gz" \
-            -C "$RUNNER_TEMP/native"
+          unzip -q "$RUNNER_TEMP/libtheora.zip" \
+            -d "$RUNNER_TEMP/native"
 
           rm -rf "$ANDROID_DEPS/libtheora"
-          mv "$RUNNER_TEMP/native/libtheora-1.2.0" \
+          mv "$RUNNER_TEMP/native/libtheora-1.1.1" \
             "$ANDROID_DEPS/libtheora"
 
       - name: Prepare Android project links
