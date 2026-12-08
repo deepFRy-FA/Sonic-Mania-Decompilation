@@ -32,6 +32,7 @@ jobs:
 
       - name: Install Android components
         run: |
+          yes | sdkmanager --licenses
           sdkmanager --install \
             "platforms;android-33" \
             "build-tools;33.0.2" \
@@ -44,6 +45,11 @@ jobs:
 
           ANDROID_DEPS="dependencies/RSDKv5/dependencies/android"
           mkdir -p "$ANDROID_DEPS" "$RUNNER_TEMP/native"
+
+          if [ ! -f "$ANDROID_DEPS/libogg/include/ogg/config_types.h" ]; then
+            echo "Missing original libogg config_types.h"
+            exit 1
+          fi
 
           cp "$ANDROID_DEPS/libogg/include/ogg/config_types.h" \
             "$RUNNER_TEMP/config_types.h"
