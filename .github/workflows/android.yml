@@ -87,16 +87,20 @@ jobs:
           MODS_DIR="$RUNNER_TEMP/RSDKv5-Example-Mods"
           API_DIR="$RUNNER_TEMP/RSDKv5-GameAPI"
           JNI_DIR="dependencies/RSDKv5/android/app/jni"
+# Pin dependencies to known commits for reproducible builds.
+git init "$MODS_DIR"
+git -C "$MODS_DIR" remote add origin \
+  https://github.com/RSDKModding/RSDKv5-Example-Mods
+git -C "$MODS_DIR" fetch --depth 1 origin \
+  01789492409be959abf0b47fdf552bd066891bb8
+git -C "$MODS_DIR" checkout --detach FETCH_HEAD
 
-          git clone --depth 1 \
-            https://github.com/RSDKModding/RSDKv5-Example-Mods \
-            "$MODS_DIR"
-
-          git clone --depth 1 \
-            https://github.com/RSDKModding/RSDKv5-GameAPI \
-            "$API_DIR"
-
-          ln -s "$API_DIR" \
+git init "$API_DIR"
+git -C "$API_DIR" remote add origin \
+  https://github.com/RSDKModding/RSDKv5-GameAPI
+git -C "$API_DIR" fetch --depth 1 origin \
+  929bc936f7def4ee40ad956deec3113595868c9e
+git -C "$API_DIR" checkout --detach FETCH_HEAD          ln -s "$API_DIR" \
             "$MODS_DIR/ManiaTouchControls/GameAPI"
 
           ln -s "$API_DIR" \
