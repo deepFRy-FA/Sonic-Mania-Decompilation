@@ -82,8 +82,34 @@ jobs:
             
       - name: Prepare Android project links
         run: |
+          set -e
+
+          MODS_DIR="$RUNNER_TEMP/RSDKv5-Example-Mods"
+          API_DIR="$RUNNER_TEMP/RSDKv5-GameAPI"
+          JNI_DIR="dependencies/RSDKv5/android/app/jni"
+
+          git clone --depth 1 \
+            https://github.com/RSDKModding/RSDKv5-Example-Mods \
+            "$MODS_DIR"
+
+          git clone --depth 1 \
+            https://github.com/RSDKModding/RSDKv5-GameAPI \
+            "$API_DIR"
+
+          ln -s "$API_DIR" \
+            "$MODS_DIR/ManiaTouchControls/GameAPI"
+
+          ln -s "$API_DIR" \
+            "$MODS_DIR/UltrawideMania/GameAPI"
+
           ln -s "$GITHUB_WORKSPACE" \
-            dependencies/RSDKv5/android/app/jni/Game
+            "$JNI_DIR/Game"
+
+          ln -s "$MODS_DIR/ManiaTouchControls" \
+            "$JNI_DIR/ManiaTouchControls"
+
+          ln -s "$MODS_DIR/UltrawideMania" \
+            "$JNI_DIR/UltrawideMania"
 
       - name: Build APK
         working-directory: dependencies/RSDKv5/android
